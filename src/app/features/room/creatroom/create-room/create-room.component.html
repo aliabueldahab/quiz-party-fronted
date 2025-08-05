@@ -1,0 +1,36 @@
+<div class="room-display-wrapper">
+  <div class="room-display">
+    <div class="code-container">
+      <h1>{{ roomcode }}</h1>
+      <button class="copy-btn" aria-label="Copy room code" (click)="copyRoomCode()" [class.copied]="copied">
+        <span *ngIf="!copied">Copy</span>
+        <svg *ngIf="copied" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="#6c63ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </button>
+    </div>
+    <p class="description">
+      This is your unique room code — share it with your friends and start the fun together!
+      Keep it safe and get ready for an amazing game experience.
+      Remember, every room is exclusive, so only those with the code can join.
+    </p>
+
+
+<div class="joined-users">
+  <h3>People in the Room:</h3>
+  <ul>
+    <li *ngFor="let user of joinedUsers" [ngClass]="{ 'host-user': user.is_host }">
+      <svg xmlns="http://www.w3.org/2000/svg" class="user-icon" fill="none" stroke="#6c63ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span class="username">{{ user.username }}</span>
+      <span *ngIf="user.is_host" class="host-badge">HOST</span>
+    </li>
+  </ul>
+</div>
+
+
+  </div>
+</div>

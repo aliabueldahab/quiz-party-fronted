@@ -1,0 +1,25 @@
+<div class="join-container">
+  <div class="join-form">
+    <h2>Join a Room</h2>
+
+    <form [formGroup]="dataToJoinRoom" (ngSubmit)="joinRoom()">
+      <div class="form-group">
+        <label for="room_code">Room Code</label>
+        <input
+          id="room_code"
+          type="text"
+          formControlName="room_code"
+          placeholder="Enter Room Code"
+          class="form-control"
+        />
+        <div
+          class="error"
+          *ngIf="dataToJoinRoom.get('room_code')?.invalid && dataToJoinRoom.get('room_code')?.touched">
+          Room code is required.
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="dataToJoinRoom.invalid" class="btn">Join Room</button>
+    </form>
+  </div>
+</div>

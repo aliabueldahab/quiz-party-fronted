@@ -1,0 +1,79 @@
+<div class="user-profile-wrapper">
+  <form [formGroup]="dataToresetusername" (ngSubmit)="submit()" class="profile-form">
+    <h2>Update Username</h2>
+
+    <div class="form-group">
+      <label for="username">Current Username</label>
+      <input type="text" id="username" [value]="realUsername" disabled />
+    </div>
+
+    <div class="form-group">
+      <label for="newusername">New Username</label>
+      <input
+        type="text"
+        id="newusername"
+        formControlName="newusername"
+        placeholder="Enter new username"
+        [class.invalid]="dataToresetusername.get('newusername')?.invalid && dataToresetusername.get('newusername')?.touched"
+      />
+      <div class="error" *ngIf="dataToresetusername.get('newusername')?.invalid && dataToresetusername.get('newusername')?.touched">
+        New username is required
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="currentpassword">Current Password</label>
+      <input
+        type="password"
+        id="currentpassword"
+        formControlName="currentpassword"
+        placeholder="Enter your current password"
+        [class.invalid]="dataToresetusername.get('currentpassword')?.invalid && dataToresetusername.get('currentpassword')?.touched"
+      />
+      <div class="error" *ngIf="dataToresetusername.get('currentpassword')?.invalid && dataToresetusername.get('currentpassword')?.touched">
+        Password is required
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="dataToresetusername.invalid">Submit</button>
+  </form>
+
+
+
+
+  <form [formGroup]="dataToreserpassword" (ngSubmit)="submitpassword()" class="reset-password-form">
+     <h2>Update password</h2>
+  <div class="form-group">
+    <label for="password">current password</label>
+    <input
+      id="password"
+      type="password"
+      formControlName="currentpassword"
+      class="form-control"
+      placeholder="Enter your new password"
+    />
+    <div *ngIf="dataToreserpassword.get('currentpassword')?.invalid && dataToreserpassword.get('currentpassword')?.touched" class="text-danger">
+      Password is required and should be strong.
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="newpassword">New Password</label>
+    <input
+      id="confirmPassword"
+      type="password"
+      formControlName="newpassword"
+      class="form-control"
+      placeholder="Re-enter your new password"
+    />
+    <div *ngIf="dataToreserpassword.get('newpassword')?.invalid && dataToreserpassword.get('newpassword')?.touched" class="text-danger">
+      Confirmation is required and should match the password.
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="dataToreserpassword.invalid" class="btn btn-primary">
+    Reset Password
+  </button>
+</form>
+
+</div>

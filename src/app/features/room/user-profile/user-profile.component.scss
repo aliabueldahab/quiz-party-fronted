@@ -1,0 +1,160 @@
+
+$user-bg: #1f1f2f;
+$glass: rgba(255, 255, 255, 0.04); // Even lighter glass for more minimalism
+$border-light: rgba(255, 255, 255, 0.08); // Lighter border
+$input-bg: rgba(255, 255, 255, 0.03); // Very subtle input background
+$primary: #6c63ff;
+$accent: #ff6584; // Not used in this design but kept for context
+$valid: #48bb78; // Not used in this design but kept for context
+$error: #e53e3e;
+
+.user-profile-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #151627, #292d4c); // Keep the background
+  display: flex;
+  align-items: center; // Center forms vertically
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem;
+  color: #fff; // Default text color
+  flex-wrap: wrap; // Allow forms to wrap
+  gap: 3rem; // Increased gap for more separation
+
+  .profile-form,
+  .reset-password-form {
+    background: $glass; // Lighter glass effect
+    padding: 3rem; // More padding for spacious feel
+    border-radius: 15px; // Slightly less rounded corners
+    backdrop-filter: blur(18px); // Stronger blur
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid $border-light; // Lighter, more subtle border
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); // Deeper, softer shadow
+    max-width: 450px; // Slightly wider forms
+    width: 100%;
+    animation: fadeInUp 0.7s ease-out; // Slightly slower animation
+    display: flex; // Use flexbox for internal layout
+    flex-direction: column; // Stack elements
+    align-items: stretch; // Stretch items to fill width
+
+    h2 {
+      text-align: center;
+      font-size: 2rem; // Larger heading
+      margin-bottom: 2rem; // More space below heading
+      color: $primary;
+      font-weight: 700; // Bolder heading
+      letter-spacing: 0.05rem; // Slight letter spacing
+      text-shadow: 0 0 10px rgba($primary, 0.3); // Subtle glow effect
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem; // More space between form groups
+
+      label {
+        display: block;
+        font-size: 1rem; // Slightly larger label font
+        margin-bottom: 0.6rem; // More space below label
+        color: #ddd; // Lighter color for labels
+        font-weight: 500; // Medium font-weight
+      }
+
+      input {
+        width: calc(100% - 2rem); // Full width minus padding
+        background: $input-bg; // Very subtle input background
+        border: none; // No default border
+        border-bottom: 2px solid rgba(255, 255, 255, 0.15); // Underline border effect
+        border-radius: 5px 5px 0 0; // Only top corners rounded
+        padding: 0.85rem 1rem; // More padding
+        font-size: 1.05rem; // Slightly larger input font
+        color: #fff;
+        outline: none;
+        transition: border-color 0.3s ease, background 0.3s ease; // Smooth transitions
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.3);
+        }
+
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+          background: rgba(255, 255, 255, 0.02); // Slightly darker disabled background
+        }
+
+        &.invalid {
+          border-color: $error; // Error color for the underline
+        }
+
+        &:focus {
+          border-color: $primary; // Primary color for the underline on focus
+          background: rgba(255, 255, 255, 0.08); // Slightly more opaque background on focus
+        }
+      }
+
+      .error,
+      .text-danger {
+        font-size: 0.8rem; // Slightly larger error font
+        color: $error;
+        margin-top: 0.5rem; // More space above error message
+        animation: shake 0.4s ease-in-out; // Slightly longer shake animation
+        font-weight: 600; // Bolder error text
+      }
+    }
+
+    button[type='submit'] {
+      width: 100%;
+      background: linear-gradient(to right, $primary, lighten($primary, 15%)); // More vibrant gradient
+      color: #fff;
+      padding: 1rem; // More padding for bigger button
+      font-size: 1.2rem; // Larger font
+      border: none;
+      border-radius: 10px; // Slightly less rounded than before
+      font-weight: 700; // Bolder font-weight
+      box-shadow: 0 8px 20px rgba($primary, 0.4); // More prominent shadow
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); // Smoother, more dynamic transition
+
+      &:hover {
+        transform: translateY(-4px); // Lift more on hover
+        box-shadow: 0 14px 35px rgba($primary, 0.55); // Even more prominent shadow
+      }
+
+      &:disabled {
+        background-color: #333; // Darker disabled color
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      &:active {
+        transform: scale(0.96); // Stronger press effect
+        box-shadow: 0 4px 10px rgba($primary, 0.3); // Smaller shadow on active
+      }
+    }
+  }
+}
+
+// Animations (kept from your original SCSS)
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}

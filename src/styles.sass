@@ -1,1 +1,53 @@
-/* You can add global styles to this file, and also import other style files */
+.custom-toast
+  position: fixed !important
+  bottom: 30px !important
+  left: 50% !important
+  transform: translateX(-50%) !important
+  z-index: 9999
+  padding: 24px 32px
+  border-radius: 16px
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6)
+  font-family: 'Segoe UI', sans-serif
+  font-size: 18px
+  font-weight: 500
+  display: flex
+  flex-direction: column
+  align-items: flex-start
+  min-width: 320px
+  max-width: 500px
+  line-height: 1.6
+  gap: 12px
+  animation: toast-pop 0.4s ease-out
+
+.custom-success-toast
+  @extend .custom-toast
+  background-color: #28a745 !important
+  color: #ffffff !important
+
+.custom-error-toast
+  @extend .custom-toast
+  background-color: #ff0000 !important
+  color: #000000 !important
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.5) !important
+  border: 2px solid #cc0000 !important
+
+  .toast-title, .toast-message, svg, .toast-close-button
+    color: #000000 !important
+    fill: #000000 !important
+
+.toast-title
+  font-size: 20px
+  font-weight: 600
+  color: inherit
+
+.toast-message
+  font-size: 16px
+  color: inherit
+
+@keyframes toast-pop
+  from
+    opacity: 0
+    transform: translateX(-50%) translateY(20px) scale(0.95)
+  to
+    opacity: 1
+    transform: translateX(-50%) translateY(0) scale(1)

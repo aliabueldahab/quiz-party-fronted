@@ -1,0 +1,60 @@
+<!-- index.html or angular.json -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+
+
+<div class="register-wrapper">
+
+    
+  <div class="glass-card">
+    <h2>Sign Up</h2>
+    <p class="subtitle">Join and have fun!</p>
+    <p class="desc">Create your account to start playing</p>
+    
+
+    <form [formGroup]="regsiterFormData" (ngSubmit)="submit()">
+      <div class="form-group">
+        <label for="username">Username *</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user"></i>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            placeholder="Enter your username"
+          />
+        </div>
+        <small class="hint">3-16 characters (letters, numbers, _ , - only)</small>
+        <p class="err" *ngIf="regsiterFormData.get('username')?.invalid && regsiterFormData.get('username')?.touched">
+          Invalid username
+        </p>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock"></i>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            placeholder="Enter your password"
+          />
+        </div>
+        <small class="hint">8-20 chars, 1 capital, 1 lowercase, 1 number</small>
+        <p class="err" *ngIf="regsiterFormData.get('password')?.invalid && regsiterFormData.get('password')?.touched">
+          Weak password
+        </p>
+      </div>
+
+      <button class="submit-btn" type="submit">Submit</button>
+
+      <div class="login-switch">
+        Already have an account? <a routerLink="/auth/login">Log In</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+

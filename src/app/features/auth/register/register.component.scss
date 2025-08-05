@@ -1,0 +1,199 @@
+// Variables from the SECOND code block
+$primary: #6c63ff; // Used for main accents
+$background: #1f1f2f; // Not directly used in the gradient, but indicates dark theme
+$glass: rgba(255, 255, 255, 0.08); // Main glass background opacity
+$border-glow: rgba(255, 255, 255, 0.1); // Border transparency
+$input-bg: rgba(255, 255, 255, 0.06); // Input field background transparency
+$accent: #ff6584; // Used for secondary accents/links
+$valid: #48bb78; // For valid states (not directly used here)
+$error: #e53e3e; // For error messages
+
+.register-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // Background from the SECOND code block
+  background: linear-gradient(120deg, #151627, #292d4c);
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem;
+}
+
+.glass-card {
+  // Glassmorphism properties from the SECOND code block
+  background: $glass;
+  border-radius: 20px; // Slightly less rounded than original first block
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px; // Max width from second block
+  // Adjusted shadow to match primary color and intensity
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); // Kept similar to second block's shadow color
+  backdrop-filter: blur(14px); // Blur from second block
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid $border-glow; // Border from second block
+  color: white; // Default text color
+  text-align: center;
+  animation: fadeInUp 0.7s ease; // Animation from second block's forms
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: $primary; // Primary color for heading
+    text-shadow: 0 0 10px rgba($primary, 0.5); // Adjusted text shadow for primary color
+  }
+
+  .subtitle {
+    font-weight: 300;
+    color: lighten($primary, 25%); // Adjusted to work with new primary
+    margin-bottom: 0.3rem; // From second block
+    font-size: 1rem; // From second block
+  }
+
+  .desc {
+    font-size: 0.875rem; // From second block
+    color: #ccc; // Kept similar lighter text
+    margin-bottom: 2rem; // From second block
+  }
+
+  form {
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #eee; // Lighter white for labels
+        font-weight: 500; // Adjusted font-weight
+        font-size: 0.95rem; // From second block
+      }
+
+      .input-wrapper {
+        position: relative;
+        background: $input-bg; // Input background from second block
+        border: 1px solid rgba(255, 255, 255, 0.15); // Input border from second block
+        border-radius: 12px; // Rounded corners from second block
+        display: flex; // To align icon and input
+        align-items: center;
+        padding: 0.75rem 1rem; // Adjusted padding to fit icon and match second block
+        transition: 0.3s ease; // Transition from second block
+
+        i {
+          margin-right: 10px; // Space between icon and text
+          color: $primary; // Accent color for icon
+        }
+
+        input {
+          width: calc(100% - 30px); // Adjust width for icon margin
+          padding: 0; // Padding is now on input-wrapper
+          background: transparent;
+          border: none; // No individual input border
+          border-radius: 0; // No individual input border radius
+          color: white;
+          font-size: 1rem;
+          outline: none;
+          flex: 1; // Input takes available space
+          transition: border 0.3s, box-shadow 0.3s; // For focus
+
+          &::placeholder {
+            color: rgba(255, 255, 255, 0.5); // Placeholder color from second block
+          }
+
+          &:focus {
+            border: none; // Keep no border on input itself
+            box-shadow: none; // Box shadow will be on wrapper
+          }
+        }
+      }
+
+      .input-wrapper:focus-within { // Apply focus styles to the wrapper
+        border: 1px solid $primary; // Border from second block
+        box-shadow: 0 0 8px rgba($primary, 0.5); // Adjusted shadow for primary color
+      }
+
+      .hint {
+        font-size: 0.75rem;
+        color: #aaa; // Kept lighter grey
+        margin-top: 0.3rem; // From original first block
+      }
+
+      .err {
+        font-size: 0.75rem;
+        color: $error; // Error color from second block
+        margin-top: 0.25rem;
+        animation: shake 0.3s ease-in-out;
+      }
+    }
+
+    .submit-btn {
+      width: 100%;
+      // Background gradient from second block
+      background: linear-gradient(to right, $primary, lighten($primary, 10%));
+      color: #fff; // White text
+      padding: 0.9rem 1.2rem; // Padding from second block
+      border: none;
+      border-radius: 12px; // Border radius from second block
+      font-size: 1.1rem; // Font size from second block
+      font-weight: 600; // Font weight from second block
+      cursor: pointer;
+      margin-top: 1rem; // From second block
+      transition: all 0.3s ease; // Transition from second block
+      box-shadow: 0 6px 18px rgba($primary, 0.35); // Shadow from second block
+      text-transform: uppercase; // Keep uppercase from original first block
+
+      &:hover {
+        transform: translateY(-2px); // Hover effect from second block
+        box-shadow: 0 10px 25px rgba($primary, 0.45); // Shadow on hover from second block
+      }
+
+      &:active {
+        transform: scale(0.97); // Active effect from second block
+      }
+    }
+
+    .login-switch {
+      margin-top: 1.25rem; // From original first block
+      font-size: 0.9rem; // From original first block
+      color: #aaa; // Kept lighter grey
+
+      a {
+        color: $accent; // Accent color for links
+        font-weight: bold; // Keep bold from original first block
+        text-decoration: underline; // Adjusted to underline only
+        margin-left: 0.25rem; // From original first block
+
+        &:hover {
+          color: lighten($accent, 10%); // Lighter on hover
+        }
+      }
+    }
+  }
+}
+
+// Animations (kept from your original SCSS)
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}

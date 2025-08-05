@@ -1,0 +1,401 @@
+// Variables - Same as original
+$primary: #6c63ff;
+$accent: #ff6584;
+$background-dark: #121224;
+$glass: rgba(255, 255, 255, 0.08);
+$border-glow: rgba(255, 255, 255, 0.1);
+$text-subtle: #aaaaaa;
+$font-family: 'Poppins', sans-serif;
+
+// Base Styles
+.room-display-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, $background-dark, #292d4c);
+  animation: fadeIn 0.6s ease-out;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem;
+  }
+}
+
+.room-display {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  background: rgba($background-dark, 0.85);
+  border-radius: 24px;
+  padding: 3rem;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba($primary, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid $border-glow;
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+      circle at center,
+      rgba($primary, 0.1) 0%,
+      transparent 70%
+    );
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+  }
+
+  @media (max-width: 768px) {
+    padding: 2rem;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1.5rem;
+    border-radius: 18px;
+  }
+}
+
+// Code Container
+.code-container {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 2;
+
+  h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 800;
+    margin: 0 0 1.5rem;
+    letter-spacing: 0.15em;
+    color: transparent;
+    background: linear-gradient(45deg, $primary, lighten($primary, 15%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 0 4px 20px rgba($primary, 0.3);
+    line-height: 1.1;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, $primary, transparent);
+      border-radius: 2px;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Copy Button
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba($primary, 0.1);
+  border: 2px solid $primary;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  color: $primary;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba($primary, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-width: 120px;
+
+  &:hover {
+    background: rgba($primary, 0.2);
+    box-shadow: 0 0 25px rgba($primary, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.copied {
+    background: $primary;
+    color: white;
+    border-color: $primary;
+    box-shadow: 0 0 30px rgba($primary, 0.5);
+
+    svg {
+      animation: checkPop 0.5s ease;
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    stroke-width: 3;
+  }
+}
+
+// Description
+.description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: $text-subtle;
+  text-align: center;
+  margin: 0 auto 3rem;
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 768px) {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+// Joined Users
+.joined-users {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.5rem;
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: lighten($primary, 15%);
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    text-shadow: 0 0 10px rgba($primary, 0.3);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, $primary, transparent);
+      opacity: 0.5;
+    }
+
+    &::before {
+      left: 0;
+      width: 25%;
+      transform: translateX(25%);
+    }
+
+    &::after {
+      right: 0;
+      width: 25%;
+      transform: translateX(-25%);
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    justify-content: center;
+
+    @media (max-width: 600px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 400px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  li {
+    background: rgba($primary, 0.08);
+    border: 1px solid rgba($primary, 0.15);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba($primary, 0.1) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+      background: rgba($primary, 0.15);
+      transform: translateY(-5px);
+      box-shadow: 
+        0 5px 15px rgba($primary, 0.2),
+        0 0 0 1px rgba($primary, 0.3);
+      
+      &::before {
+        opacity: 1;
+      }
+
+      .user-icon {
+        stroke: white;
+        transform: scale(1.1);
+      }
+    }
+
+    &.host-user {
+      background: linear-gradient(135deg, rgba($primary, 0.2), rgba($primary, 0.3));
+      border-color: rgba($primary, 0.5);
+      box-shadow: 
+        0 5px 20px rgba($primary, 0.3),
+        inset 0 0 10px rgba($primary, 0.2);
+      position: relative;
+      z-index: 1;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        right: -1px;
+        bottom: -1px;
+        border-radius: 14px;
+        background: linear-gradient(45deg, 
+                  rgba($primary, 0.4), 
+                  rgba($primary, 0), 
+                  rgba($primary, 0.4));
+        z-index: -1;
+        animation: borderPulse 3s linear infinite;
+      }
+
+      .user-icon {
+        stroke: white;
+        filter: drop-shadow(0 0 3px rgba(white, 0.5));
+      }
+
+      .host-badge {
+        background: linear-gradient(135deg, $primary, lighten($primary, 10%));
+        color: white;
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        margin-left: auto;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 0 0 10px rgba($primary, 0.5);
+        animation: pulse 2s infinite;
+      }
+    }
+  }
+
+  .user-icon {
+    width: 22px;
+    height: 22px;
+    stroke: $primary;
+    stroke-width: 2;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .username {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+    text-shadow: 0 0 5px rgba($primary, 0.2);
+    color:#fff;
+    font-weight: 600;
+    font-size: 1.2rem;
+    
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes borderPulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
