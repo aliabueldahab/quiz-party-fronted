@@ -18,4 +18,18 @@ export class RoomService {
   sendTpoics(){
     return this.http.post('http://localhost:8000/api/auth/creatRoom' , {})
   }
+
+  connectToStartGame(dataToConnectGame:any){
+    return this.http.post('http://localhost:8000/api/auth/start-game' , dataToConnectGame)
+  }
+
+    private questions: any;
+
+  setQuestions(data: any) {
+    this.questions = data;
+  }
+
+  getQuestions() {
+    return this.questions;
+  }
 }

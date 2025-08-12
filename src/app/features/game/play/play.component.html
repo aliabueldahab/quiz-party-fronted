@@ -1,1 +1,25 @@
-<p>play works!</p>
+<div class="play-container">
+  <h1>Topic: {{ topic }}</h1>
+
+  <div *ngIf="currentQuestion">
+    <div class="timer">⏳ {{ timer }}s</div>
+    <strong>Question {{ currentIndex + 1 }}:</strong>
+    {{ currentQuestion.question }}
+    <ul>
+      <li
+        *ngFor="let option of currentQuestion.options"
+        (click)="selectAnswer(option)"
+        [ngClass]="{
+          correct: selectedAnswer && isCorrect(option),
+          wrong: option === selectedAnswer && !isCorrect(option)
+        }"
+      >
+        {{ option }}
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="!currentQuestion">
+    <h2>🎉 Game Over</h2>
+  </div>
+</div>

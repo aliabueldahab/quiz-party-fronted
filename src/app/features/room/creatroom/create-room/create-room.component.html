@@ -1,5 +1,6 @@
 <div class="room-display-wrapper">
   <div class="room-display">
+    <!-- Room Code Display -->
     <div class="code-container">
       <h1>{{ roomcode }}</h1>
       <button class="copy-btn" aria-label="Copy room code" (click)="copyRoomCode()" [class.copied]="copied">
@@ -9,28 +10,51 @@
         </svg>
       </button>
     </div>
+
     <p class="description">
       This is your unique room code — share it with your friends and start the fun together!
       Keep it safe and get ready for an amazing game experience.
       Remember, every room is exclusive, so only those with the code can join.
     </p>
 
+    <!-- Joined Users -->
+    <div class="joined-users">
+      <h3>People in the Room:</h3>
+      <ul>
+        <li *ngFor="let user of joinedUsers" [ngClass]="{ 'host-user': user.is_host }">
+          <svg xmlns="http://www.w3.org/2000/svg" class="user-icon" fill="none" stroke="#6c63ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="username">{{ user.username }}</span>
+          <span *ngIf="user.is_host" class="host-badge">HOST</span>
+        </li>
+      </ul>
+    </div>
 
-<div class="joined-users">
-  <h3>People in the Room:</h3>
-  <ul>
-    <li *ngFor="let user of joinedUsers" [ngClass]="{ 'host-user': user.is_host }">
-      <svg xmlns="http://www.w3.org/2000/svg" class="user-icon" fill="none" stroke="#6c63ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
-        <path d="M4 21v-2a4 4 0 0 1 3-3.87"></path>
-        <circle cx="12" cy="7" r="4"></circle>
-      </svg>
-      <span class="username">{{ user.username }}</span>
-      <span *ngIf="user.is_host" class="host-badge">HOST</span>
-    </li>
-  </ul>
-</div>
+    <div *ngFor="let user of joinedUsers" [ngClass]="{ 'host-user': user.is_host }" >
+          <form [formGroup]="sendDataToAi" (ngSubmit)="submit()" class="start-game-form"  *ngIf="user.is_host" >
+      <div class="form-group">
+        <label for="topic">Topic</label>
+        <input id="topic" type="text" formControlName="topic" placeholder="Enter topic e.g. space" />
+        <div *ngIf="sendDataToAi.get('topic')?.invalid && sendDataToAi.get('topic')?.touched" class="error">
+          Topic is required
+        </div>
+      </div>
 
+      <div class="form-group">
+        <label for="number_of_questions">Number of Questions</label>
+        <input id="number_of_questions" type="number" formControlName="number_of_questions" min="1" max="50" />
+        <div *ngIf="sendDataToAi.get('number_of_questions')?.invalid && sendDataToAi.get('number_of_questions')?.touched" class="error">
+          Please enter a valid number
+        </div>
+      </div>
 
+      <button type="submit" [disabled]="sendDataToAi.invalid" class="start-btn">
+        Start Game
+      </button>
+    </form>
+    </div>
   </div>
 </div>

@@ -13,4 +13,9 @@ export class LobbyComponent {
       this.router.navigate(['room/user-profile'])
     }
 
+    createRoom(){
+      localStorage.removeItem('room_code');
+      this.router.navigate(['room/create-room'])
+    }
+
 }

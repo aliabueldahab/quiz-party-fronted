@@ -11,7 +11,7 @@
   <h1 class="username">Welcome, {{ username }}</h1>
 
   <div class="buttons">
-    <button routerLink="/room/create-room" class="glass-btn">Create Room</button>
+    <button (click)="createRoom()" class="glass-btn">Create Room</button>
     <button routerLink="/room/join" class="glass-btn">Join Room</button>
   </div>
 </div>
